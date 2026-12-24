@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <title>My Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --background: #111114;
+      --surface: #19191e;
+      --text: #e4e4e7;
+      --muted: #92929c;
+      --border: #29292f;
+      --accent: #d88b74;
+      --warm-surface: #1b191a;
+      --warm-border: #332b2b;
+    }
+
+    body {
+      font-family: "Google Sans", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Main Layout */
+
+    .main {
+      max-width: 1100px;
+      width: 100%;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* About Me */
+
+    .info {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pic {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #35313a;
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 72% 28%, rgba(216, 139, 116, 0.23), transparent 42%),
+        linear-gradient(145deg, #292631 0%, #24212a 52%, #302326 100%);
+    }
+
+    .pic::before,
+    .pic::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(228, 228, 231, 0.10);
+      transform: rotate(-28deg);
+    }
+
+    .pic::before {
+      width: 68%;
+      height: 140%;
+      top: -20%;
+      left: 15%;
+    }
+
+    .pic::after {
+      width: 38%;
+      height: 140%;
+      top: -20%;
+      left: 48%;
+      border-color: rgba(216, 139, 116, 0.22);
+    }
+
+    .about-copy {
+      max-width: 540px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .about-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .about-copy h1 {
+      max-width: 480px;
+      margin: 0;
+      color: var(--text);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.7px;
+    }
+
+    .about-copy p {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.9;
+    }
+
+    .about-copy p + p {
+      margin-top: 12px;
+    }
+
+    .about-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+      color: #c5c2c7;
+      font-size: 0.8rem;
+    }
+
+    .about-focus span::before {
+      content: "—";
+      margin-right: 7px;
+      color: var(--accent);
+    }
+
+    /* Social icon links */
+
+    .about-links {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 14px;
+    }
+
+    .about-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      color: #c9b6b5;
+      opacity: 0.78;
+      border-radius: 50%;
+    }
+
+    .about-links a:hover {
+      opacity: 1;
+      background: rgba(216, 139, 116, 0.09);
+    }
+
+    .about-links img {
+      display: block;
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .about-links a:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Experience / Skills */
+
+    .skills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills > p {
+      width: 100%;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      color: #c8c8ce;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .skill-badge:hover {
+      border-color: #55515a;
+      color: var(--text);
+    }
+
+    .skill-badge i {
+      font-size: 1rem;
+      filter: grayscale(1);
+      opacity: 0.8;
+    }
+
+    .devicon-unrealengine-original {
+      color: #ffffff;
+    }
+
+    /* Project Gallery */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 24px;
+    }
+
+    .gallery-item {
+      appearance: none;
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .gallery_img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--surface);
+      border-radius: 4px;
+    }
+
+    .gallery-item:hover .gallery_img {
+      opacity: 0.78;
+    }
+
+    .gallery-label {
+      display: block;
+      margin-top: 11px;
+      color: #c4c4ca;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .gallery-item:hover .gallery-label {
+      color: var(--accent);
+    }
+
+    /* Project Metadata */
+
+    .gallery-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .gallery-meta .gallery-label {
+      margin-top: 0;
+    }
+
+    .gallery-status {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* In progress */
+
+    .gallery-status--active {
+      color: #d88b74;
+    }
+
+    /* Completed */
+
+    .gallery-status--completed {
+      color: #8cae91;
+    }
+
+    /* Paused */
+
+    .gallery-status--paused {
+      color: #b7a477;
+    }
+
+    .gallery-status--unknown {
+      color: var(--muted);
+    }
+
+    .gallery-item:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    /* Project Lightbox */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 50px 40px;
+      margin: 0;
+      border: none;
+      background: var(--background);
+      color: var(--text);
+      overflow-y: auto;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.94);
+    }
+
+    .lightbox-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .lightbox-header p {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .lightbox-close {
+      padding: 8px 0 8px 12px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      color: var(--text);
+    }
+
+    .lightbox-close:focus-visible {
+      outline: 1px solid var(--accent);
+    }
+
+    .lightbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 24px;
+    }
+
+    .lightbox-image {
+      margin: 0;
+    }
+
+    .lightbox-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface);
+      border-radius: 3px;
+    }
+
+    .lightbox-image figcaption {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 400;
+    }
+
+    /* Cozy Contact Section */
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 18px;
+      padding: 28px 30px;
+      background: var(--warm-surface);
+      border: 1px solid var(--warm-border);
+      border-radius: 5px;
+    }
+
+    .contact-copy {
+      max-width: 570px;
+    }
+
+    .contact-copy .section-kicker {
+      margin-bottom: 8px;
+    }
+
+    .contact h2 {
+      margin-bottom: 7px;
+      color: #e6dcda;
+      font-family: "Playfair Display", serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Plain email address */
+
+    .contact-email {
+      color: #e6d6d2;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .contact-email:hover {
+      color: var(--accent);
+    }
+
+    .contact-email:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .contact-note {
+      color: #858087;
+      font-size: 0.74rem;
+    }
+
+    /* Footer */
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #676771;
+      font-size: 0.75rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 32px 6%;
+        gap: 28px;
+      }
+
+      .info {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .pic {
+        min-height: 220px;
+      }
+
+      .about-copy h1 {
+        font-size: 2.35rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .lightbox {
+        padding: 32px 6%;
+      }
+
+      .lightbox-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .lightbox-header h2 {
+        font-size: 1.5rem;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 24px;
+      }
+
+      .contact-actions {
+        width: 100%;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="main">
+
+    <!-- About Me -->
+    <section class="info" aria-labelledby="about-title">
+
+      <div class="pic" role="img" aria-label="Abstract dark portfolio artwork"></div>
+
+      <div class="about-copy">
+        <span class="section-kicker">A little introduction</span>
+
+        <div class="about-heading">
+          <h1 id="about-title">About Me.</h1>
+
+          <nav class="about-links" aria-label="Social links">
+            <a href="https://x.com/nunux6pl"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Twitter / X"
+               title="Twitter / X">
+              <img
+                src="https://cdn.simpleicons.org/x/c9b6b5"
+                alt=""
+                width="18"
+                height="18">
+            </a>
+
+            <a href="https://yourusername.itch.io"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="itch.io"
+               title="itch.io">
+              <img
+                src="https://cdn.simpleicons.org/itchdotio/c9b6b5"
+                alt=""
+                width="18"
+                height="18">
+            </a>
+          </nav>
+        </div>
+
+        <p>
+          I'm a game developer focused on gameplay programming and interactive
+          systems. I enjoy working across gameplay, animation, and technical
+          problem-solving, with an emphasis on making each interaction feel
+          deliberate and responsive.
+        </p>
+
+        <p>
+          I like understanding how things work under the hood, then refining
+          them through thoughtful iteration until they feel just right.
+        </p>
+
+        <div class="about-focus" aria-label="Areas of interest">
+          <span>Gameplay programming</span>
+          <span>Animation systems</span>
+          <span>Technical development</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Skills -->
+    <section class="skills" aria-label="Experience and tools">
+      <p>Experience</p>
+
+      <span class="skill-badge">
+        <i class="devicon-godot-plain colored"></i>
+        Godot
+      </span>
+
+      <span class="skill-badge">
+        <i class="devicon-unrealengine-original"></i>
+        Unreal Engine
+      </span>
+
+      <span class="skill-badge">
+        <i class="devicon-cplusplus-plain colored"></i>
+        C++
+      </span>
+
+      <span class="skill-badge">
+        <i class="devicon-csharp-plain colored"></i>
+        C#
+      </span>
+
+      <span class="skill-badge">
+        <i class="devicon-blender-original colored"></i>
+        Blender
+      </span>
+    </section>
+
+
+    <!-- Project Gallery -->
+    <section class="gallery" id="gallery" aria-label="Projects">
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" aria-labelledby="contact-title">
+
+      <div class="contact-copy">
+        <span class="section-kicker">Get in touch</span>
+        <h2 id="contact-title">Have something in mind?</h2>
+
+        <p>
+          I'd love to hear about your project, collaboration, or idea.
+          Feel free to drop me a message.
+        </p>
+      </div>
+
+      <div class="contact-actions">
+        <!-- Replace with your actual email address. -->
+        <a class="contact-email" href="mailto:your@email.com">
+          your@email.com ↗
+        </a>
+
+        <span class="contact-note">
+          Usually happy to talk about game development.
+        </span>
+      </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© 2026 My Portfolio</span>
+      <span>Made with care.</span>
+    </footer>
+
+  </main>
+
+
+  <!-- Project Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+
+    <div class="lightbox-content">
+
+      <div class="lightbox-header">
+        <div>
+          <h2 id="lightbox-title">Project Title</h2>
+          <p>Project Gallery</p>
+        </div>
+
+        <button
+          class="lightbox-close"
+          id="lightbox-close"
+          type="button"
+          aria-label="Close gallery">
+          Close &times;
+        </button>
+      </div>
+
+      <div class="lightbox-grid" id="lightbox-grid"></div>
+
+    </div>
+  </dialog>
+
+
+  <script>
+
+    /*
+      PROJECT DATA
+
+      Each project has:
+      - title
+      - cover image
+      - status
+      - collection of images and captions
+
+      Available statuses:
+      "In progress"
+      "Completed"
+      "On hold"
+    */
+
+    const projects = [
+
+      {
+        title: "project: HorrorGame_v4",
+        cover: "Assets/Screenshot 2026-12-20 183113.png",
+        status: "In progress",
+
+        images: [
+          { src: "Assets/Screenshot 2026-12-20 183113.png", caption: "currently that's how it looks" },
+          { src: "Assets/Screenshot 2026-12-22 032351.png", caption: "all placeholder, but the vibe looks good" },
+           { src: "Assets/Screenshot 2026-12-18 170015.png", caption: "update" },
+            { src: "Assets/Screenshot 2026-11-04 222752.png", caption: "it is hmm. okay ig" },
+           { src: "Assets/Screenshot 2026-11-04 221930.png", caption: "got all the code working" },
+
+          { src: "Assets/Screenshot 2026-10-06 042902.png", caption: "With custom Tonemapping" },
+          { src: "Assets/Screenshot 2026-10-06 042929.png", caption: "With UE4's default ACES tonemapper" },
+
+
+           { src: "Assets/Screenshot 2026-10-08 190239.png", caption: "looks painful with ACES" },
+
+          
+        ]
+      },
+
+      {
+        title: "ricks's konbini by Chirps & Chimes studio",
+        cover: "Assets/Screenshot 2025-12-04 163010.png",
+        status: "Completed",
+
+        images: [
+//          { src: "mo.png", caption: "Main presentation." },
+        //  { src: "mo.png", caption: "Environment details." },
+         // { src: "mo.png", caption: "Another angle." }
+        ]
+      },
+
+      {
+        title: "project: HorrorGame_v1",
+        cover: "Assets/Screenshot 2025-12-11 213030.png",
+        status: "Completed",
+
+        images: [
+          { src: "Assets/Screenshot 2025-10-13 204145.png", caption: "just a random screenshot." },
+          { src: "Assets/game.gif", caption: "a tiny gif" }
+
+        ]
+      },
+
+      {
+        title: "project: HorrorGame_v3",
+        cover: "Assets/Screenshot 2026-08-18 201347.png",
+        status: "Completed",
+
+        images: [
+
+          { src: "Assets/Screenshot 2026-08-22 213419.png", caption: "it sure is pretty." },
+          { src: "Assets/Screenshot 2026-08-18 184125.png", caption: "more enemies" },
+          { src: "Assets/Screenshot 2026-08-28 212011.png", caption: "even more enemies" },
+
+
+
+          { src: "Assets/Screenshot 2026-07-10 025432.png", caption: "enemies again" },
+          { src: "Assets/Screenshot 2026-06-11 091328.png", caption: "enemies" },
+          { src: "Assets/Screenshot 2026-09-02 034310.png", caption: "grass" },
+          { src: "Assets/Screenshot 2026-07-28 204712.png", caption: "made a geometery node in blender to do that" },
+
+          { src: "Assets/Screenshot 2026-07-10 030750.png", caption: "notice the hole." },
+          { src: "Assets/Screenshot 2026-07-10 030851.png", caption: "totally procedural" },
+
+          { src: "Assets/Screenshot 2026-06-12 155628.png", caption: "pew" },
+
+
+        ]
+      },
+
+      {
+        title: "project: HorrorGame_v2",
+        cover: "Assets/Screenshot 2026-05-11 062310.png",
+        status: "Completed",
+
+        images: [
+          { src: "Assets/Screenshot 2026-03-14 004548.png", caption: "Main presentation." },
+          { src: "Assets/Screenshot 2026-04-30 213723.png", caption: "A resident evil style pickup" },
+
+
+          { src: "Assets/Screenshot 2026-03-15 225421.png", caption: "made the enemy model" },
+          { src: "Assets/Screenshot 2026-03-12 050718.png", caption: "im the minority who still uses Modo sometimes" },
+          { src: "Assets/Screenshot 2026-05-23 015749.png", caption: "a bunch of enemies avoidance" },
+
+
+          { src: "Assets/Screenshot 2026-05-29 021114.png", caption: "last update before wrapping up" },
+        ]
+      }
+
+    ];
+
+
+    // HTML elements
+
+    const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxGrid = document.getElementById("lightbox-grid");
+    const closeButton = document.getElementById("lightbox-close");
+
+
+    /* Generate clickable project cards. */
+
+    projects.forEach((project, index) => {
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-item";
+
+      button.setAttribute(
+        "aria-label",
+        `View ${project.title}`
+      );
+
+      // Cover image
+
+      const image = document.createElement("img");
+      image.src = project.cover;
+      image.alt = project.title;
+      image.className = "gallery_img";
+      image.loading = "lazy";
+
+
+      // Project metadata
+
+      const meta = document.createElement("span");
+      meta.className = "gallery-meta";
+
+      const label = document.createElement("span");
+      label.className = "gallery-label";
+      label.textContent = project.title;
+
+      const status = document.createElement("span");
+      status.className = "gallery-status";
+      status.textContent = project.status || "Status not set";
+
+
+      // Assign status colour
+
+      const normalizedStatus = (project.status || "").toLowerCase();
+
+      if (
+        normalizedStatus === "in progress" ||
+        normalizedStatus === "in development" ||
+        normalizedStatus === "ongoing"
+      ) {
+        status.classList.add("gallery-status--active");
+
+      } else if (normalizedStatus === "completed") {
+        status.classList.add("gallery-status--completed");
+
+      } else if (
+        normalizedStatus === "on hold" ||
+        normalizedStatus === "paused"
+      ) {
+        status.classList.add("gallery-status--paused");
+
+      } else {
+        status.classList.add("gallery-status--unknown");
+      }
+
+
+      // Assemble card
+
+      meta.append(label, status);
+      button.append(image, meta);
+
+      button.addEventListener("click", () => {
+        openProject(index);
+      });
+
+      gallery.appendChild(button);
+
+    });
+
+
+    /* Open a project's image collection. */
+
+    function openProject(index) {
+
+      const project = projects[index];
+      if (!project) return;
+
+      lightboxTitle.textContent = project.title;
+      lightboxGrid.replaceChildren();
+
+      project.images.forEach((item) => {
+
+        const figure = document.createElement("figure");
+        figure.className = "lightbox-image";
+
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.caption || project.title;
+        image.loading = "lazy";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = item.caption || "";
+
+        figure.append(image, caption);
+        lightboxGrid.appendChild(figure);
+
+      });
+
+      lightbox.scrollTop = 0;
+      lightbox.showModal();
+    }
+
+
+    // Close button
+
+    closeButton.addEventListener("click", () => {
+      lightbox.close();
+    });
+
+
+    // Click outside to close
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+
+    // Escape is handled natively by the HTML dialog element.
+
+  </script>
+
+</body>
+</html>
